@@ -69,5 +69,5 @@ Minivan("Kia", "Carnival", "2026", "Red", 1200)
 truck = [
 Truck("Chevy", "Silverado", "2026", "White", 1200),
 Truck("Ford", "F-150", "2026", "Blue", 1200),
-Truck("Toyota", "Tacoma", "2026", "Red", 1200
+Truck("Toyota", "Tacoma", "2026", "Red", 1200)
 ]
