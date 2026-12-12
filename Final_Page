@@ -1,1 +1,4 @@
+import streamlit as st
 
+st.title("Thank You!")
+st.title("An email recepit will arrive shortly!")
