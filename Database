@@ -43,7 +43,7 @@ class Truck:
         self.milage = milage
 
     def display(self):
-        print(f"brand: {self.brand}, model: {self.model}, year: {self.year}, color: {self.color}, milage: {self.milage}")
+        print(f"brand: {self.brand}, model: {self.model}, year: {self.year}, color: {self.color}, milage: {self.milage}") 
 
 
 
@@ -71,3 +71,10 @@ Truck("Chevy", "Silverado", "2026", "White", 1200),
 Truck("Ford", "F-150", "2026", "Blue", 1200),
 Truck("Toyota", "Tacoma", "2026", "Red", 1200)
 ]
+
+car_repository = {
+    "SUV": suv,
+    "Sedan": sedan,
+    "Minivan": minivan,
+    "Truck": truck
+}
