@@ -11,5 +11,5 @@ with st.form("Payment Information"):
         cvc = st.text_input("Enter your CVC")
         st.form_submit_button("Pay Now")
 
-
+st.switch_page("pages/Final_Page.py")
 
