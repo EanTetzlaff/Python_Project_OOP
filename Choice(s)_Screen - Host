@@ -14,7 +14,7 @@ with st.form("Vehicle Info"):
     color = st.text_input("Enter your vehicle's color: ")
     mileage = st.text_input("Enter your vehicle's mileage: ")
 
-    submitted = st.form_submit_button("Continue to your personalized results!")
+    submitted = st.form_submit_button("Continue to get paid!")
 
 if submitted:
     st.session_state["vehicle_data_host"] = {
