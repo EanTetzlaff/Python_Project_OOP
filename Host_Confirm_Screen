@@ -1,12 +1,29 @@
 import streamlit as st
 
-st.title("Get Paid!")
+st.title("Let's input your vehicle!")
 
-with st.form("Banking Information"):
-    st.info("Banking Information")
-    if st.form_submit_button("Enter bank account"):
-        acc_number = st.text_input("Enter your Banking account", type="password")
-        name = st.text_input("Enter the name on your account")
-        wire_number = st.text_input("Enter your wire number", type="password")
-        address = st.text_input("Enter your address", type="password")
-        st.form_submit_button("Pay Now")
+choice = st.selectbox(
+    "Select your vehicle type:",
+    ["SUV", "Sedan", "Minivan", "Truck"]
+)
+
+with st.form("Vehicle Info"):
+    brand = st.text_input("Enter your vehicle's brand: ")
+    model = st.text_input("Enter vehicle's model: ")
+    year = st.text_input("Enter your vehicle's year: ")
+    color = st.text_input("Enter your vehicle's color: ")
+    mileage = st.text_input("Enter your vehicle's mileage: ")
+
+    submitted = st.form_submit_button("Continue to get paid!")
+
+if submitted:
+    st.session_state["vehicle_data_host"] = {
+        "type": choice,
+        "brand": brand,
+        "model": model,
+        "year": year,
+        "color": color,
+        "mileage": mileage
+    }
+
+    st.switch_page("pages/Host_confirmation_screen.py")
