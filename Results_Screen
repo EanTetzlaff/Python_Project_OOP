@@ -1,7 +1,7 @@
 import streamlit as st
 
 st.title("Great News!")
-st.subheader("We found vehicles within your desired paramaters!")
+st.subheader("We found a vehicle within all of your desired paramaters!")
 st.balloons()
 
 if "vehicle_data_user" in st.session_state:
