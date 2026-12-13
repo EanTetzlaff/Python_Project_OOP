@@ -21,7 +21,7 @@ st.markdown(
 )
 
 st.title("Welcome to Choice Rentals")
-st.markdown("**Sign in or Create Account!**") #one star to italicize, two to bold
+st.markdown("***Sign in or Create Account!***") #one star to italicize, two to bold, three to do both
 
 
 if "active_tab" not in st.session_state:
@@ -29,14 +29,18 @@ if "active_tab" not in st.session_state:
 
 col1,col2,col3,col4 = st.columns(4)
 
-if col1.button("Renter signin"):
+if col1.button("Renter signin", type="primary" if st.session_state["active_tab"] == "renter" else "secondary"):
     st.session_state["active_tab"] = "renter"
-if col2.button("Host signin"):
+    st.rerun()
+if col2.button("Host signin", type="primary" if st.session_state["active_tab"] == "host" else "secondary"):
     st.session_state["active_tab"] = "host"
-if col3.button("Admin signin"):
+    st.rerun()
+if col3.button("Admin signin", type="primary" if st.session_state["active_tab"] == "admin" else "secondary"):
     st.session_state["active_tab"] = "admin"
-if col4.button("Sign up"):
+    st.rerun()
+if col4.button("Sign up", type="primary" if st.session_state["active_tab"] == "signup" else "secondary"):
     st.session_state["active_tab"] = "signup"
+    st.rerun()
 
 if st.session_state["active_tab"] == "renter":
     with st.form("renter_form"):
@@ -54,7 +58,7 @@ if st.session_state["active_tab"] == "renter":
 if st.session_state["active_tab"] == "host":
     with st.form("host_form"):
         email = st.text_input("Enter your Email Address")
-        password = st.text_input("Enter your Password", type="password")
+        password = st.text_input("Enter your Host Password", type="password")
         submitted = st.form_submit_button("Sign in")
 
         if submitted:
@@ -67,7 +71,7 @@ if st.session_state["active_tab"] == "host":
 if st.session_state["active_tab"] == "admin":
     with st.form("admin_form"):
         email = st.text_input("Enter your Email Address")
-        password = st.text_input("Enter your Password", type="password")
+        password = st.text_input("Enter the Admin Password", type="password")
         submitted = st.form_submit_button("Sign in")
 
         if submitted:
