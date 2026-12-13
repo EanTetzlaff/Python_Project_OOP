@@ -2,6 +2,12 @@ import streamlit as st
 
 st.title("Finalize your purchase!")
 
+if "show_card_form" not in st.session_state:
+    st.session_state.show_card_form = False
+
+if st.button("Credit Card Payment"):
+    st.session_state.show_card_form = True
+
 if st.session_state.show_card_form:
     with st.form("Payment Information"):
         st.info("Payment Information")
@@ -13,5 +19,6 @@ if st.session_state.show_card_form:
 
         if submitted:
             st.switch_page("pages/Final_Page.py")
+
 
 
